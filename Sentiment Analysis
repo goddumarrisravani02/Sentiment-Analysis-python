@@ -1,0 +1,141 @@
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+
+print("======================================")
+print("           SENTIMENT ANALYSIS")
+print("======================================")
+
+texts = [
+
+    "I love this product",
+    "This is an excellent application",
+    "The movie was amazing",
+    "I am very happy",
+    "The service was wonderful",
+    "I really enjoyed this",
+
+    "I hate this product",
+    "This application is terrible",
+    "The movie was boring",
+    "I am very disappointed",
+    "The service was bad",
+    "I did not like this",
+
+    "The product is okay",
+    "The movie was average",
+    "The service is normal",
+    "It is neither good nor bad"
+]
+
+labels = [
+
+    "positive",
+    "positive",
+    "positive",
+    "positive",
+    "positive",
+    "positive",
+
+    "negative",
+    "negative",
+    "negative",
+    "negative",
+    "negative",
+    "negative",
+
+    "neutral",
+    "neutral",
+    "neutral",
+    "neutral"
+]
+
+# Convert text to numerical vectors
+vectorizer = TfidfVectorizer()
+
+X = vectorizer.fit_transform(
+    texts
+)
+
+# Train classifier
+model = LogisticRegression(
+    max_iter=1000
+)
+
+model.fit(
+    X,
+    labels
+)
+
+print(
+    "\nModel trained successfully!"
+)
+
+while True:
+
+    print("\n---------------------------")
+
+    print("1. Analyze Text")
+    print("2. Exit")
+
+    print("---------------------------")
+
+    choice = input(
+        "Enter choice: "
+    )
+
+    if choice == "1":
+
+        text = input(
+            "\nEnter text: "
+        )
+
+        features = vectorizer.transform(
+            [text]
+        )
+
+        prediction = model.predict(
+            features
+        )[0]
+
+        probabilities = \
+            model.predict_proba(
+                features
+            )[0]
+
+        print("\nSentiment Result")
+        print("========================")
+
+        print(
+            "Text:",
+            text
+        )
+
+        print(
+            "Sentiment:",
+            prediction.upper()
+        )
+
+        print("\nConfidence")
+
+        for label, probability in zip(
+                model.classes_,
+                probabilities):
+
+            print(
+                label,
+                ":",
+                round(
+                    probability * 100,
+                    2
+                ),
+                "%"
+            )
+
+    elif choice == "2":
+
+        print("Program closed.")
+        break
+
+    else:
+
+        print("Invalid choice!")
